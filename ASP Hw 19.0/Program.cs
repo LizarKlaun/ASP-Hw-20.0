@@ -1,7 +1,5 @@
+using ASP_Hw_19._0.Application.Products.Mappings;
 using ASP_Hw_19._0.Infrastructure.Data;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +12,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("TestDb"));
 
 builder.Services.AddMediatR(Assembly.GetExecutingAssembly());
+
+builder.Services.AddAutoMapper(typeof(ProductMapper).Assembly);
 
 var app = builder.Build();
 

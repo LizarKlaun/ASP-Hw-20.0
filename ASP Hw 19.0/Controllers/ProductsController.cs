@@ -37,5 +37,22 @@ namespace ASP_Hw_19._0.Controllers
             var product = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Product>> Update(int id, UpdateProductCommandRequest command)
+        {
+            if (id != command.Id) return BadRequest();
+            var updated = await _mediator.Send(command);
+            if (updated == null) return NotFound();
+            return Ok(updated);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _mediator.Send(new DeleteProductCommandRequest(id));
+            if (!deleted) return NotFound();
+            return NoContent();
+        }
     }
 }
